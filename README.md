@@ -1,14 +1,17 @@
 # WebKit replaces a request's own Authorization header with httpCredentials
 
+> **Status: fixed.** Reported in [microsoft/playwright#42291](https://github.com/microsoft/playwright/issues/42291).
+> The WebKit fix landed in [microsoft/playwright-browsers#2487](https://github.com/microsoft/playwright-browsers/pull/2487);
+> a regression test was added in [microsoft/playwright#42313](https://github.com/microsoft/playwright/pull/42313).
+> This repo stays pinned to 1.62.1 (WebKit build 2336) to show the original behavior.
+
 Minimal Playwright Test project for
-[microsoft/playwright](https://github.com/microsoft/playwright/issues).
+[microsoft/playwright#42291](https://github.com/microsoft/playwright/issues/42291).
 
 A context is created with `httpCredentials`, the page loads a Basic-auth protected route,
 then calls `fetch("/api")` with its own `Authorization: Bearer my-own-app-token`. The
 server echoes back the header it received. Chromium sends the page's header, WebKit sends
 the Basic credentials instead.
-
-Pinned to `@playwright/test@1.62.1`, which ships WebKit build 2336.
 
 ## Run
 
